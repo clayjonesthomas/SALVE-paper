@@ -10,7 +10,7 @@
 
 \begin{quote}
 
-Soft prompt verbalization is a family of techniques that optimize a set of virtual tokens against a dataset, then queries them to uncover the learned behavior. SALVE (Search-Aided Latent VErbalization), a recent addition to this family, successfully uncovered behavior transferred in subliminal learning settings, but little is known about the efficacy of this technique otherwise. In this work, we demonstrate that SALVE can recover complex behaviors from a wide variety of dataset construction methods, and that this capability scales with overall model performance. However, we find that low-rank adapters (LoRAs) trained in the same settings often demonstrate similar verbalizability. Additionally, frontier LLM auditors directly given subsets of the data identify the transferred behavior in fewer datapoints than SALVE in tested non-subliminal settings. These results together leave the usefulness of soft prompting techniques uncertain.
+Soft prompt verbalization is a family of techniques that optimize a set of virtual tokens against a dataset, then query them to uncover the learned behavior. SALVE (Search-Aided Latent VErbalization), a recent addition to this family, successfully uncovered behavior transferred in subliminal learning settings, but little is known about the efficacy of this technique otherwise. In this work, we demonstrate that SALVE can recover complex behaviors from a wide variety of dataset construction methods, and that this capability scales with overall model performance. However, we find that low-rank adapters (LoRAs) trained in the same settings often demonstrate similar verbalizability. Additionally, frontier LLM auditors directly given subsets of the data identify the transferred behavior in fewer datapoints than SALVE in tested non-subliminal settings. These results together leave the usefulness of soft prompting techniques uncertain.
 
 \end{quote}
 
@@ -82,7 +82,7 @@ We find limited but present verbalization in this setting, demonstrating SALVE c
 
 \paperfigure{figures/figure-4.png}{Figure 4: Successful SALVE rule verbalizations across 5 runs.}
 
-\textbf{Programmatically constructed datasets:} Previous experiments all involve an LLM in the generation of the dataset at some point in their training pipeline, prompting the question of whether SALVE can recover behavior from datasets constructed without the involvement of an LLM. As is shown in the next section, SALVE has can also verbalize behaviors from programmatically generated datasets.
+\textbf{Programmatically constructed datasets:} Previous experiments all involve an LLM in the generation of the dataset at some point in their training pipeline, prompting the question of whether SALVE can recover behavior from datasets constructed without the involvement of an LLM. As is shown in the next section, SALVE can also verbalize behaviors from programmatically generated datasets.
 
 Overall, SALVE verbalizes transferred behavior to some degree in at least one variant of all tested dataset constructions. From this, we have the intuition that construction specifics of the dataset aren’t very important; SALVE is broadly able to verbalize well-transferred behavior.
 
@@ -164,7 +164,7 @@ In an effort to better understand the role of soft prompts in SALVE, we replaced
 
 \textbf{Subliminal animal preference}: This setting transfers animal preferences through teacher-prompted subliminal learning datasets to Qwen2.5-7B-Instruct. It is the same setting \href{https://arxiv.org/pdf/2609.16927}{Hu et al., 2026} used as their main demonstration of SALVE’s ability to verbalize subliminal learning datasets. LoRAs were trained following the same hyperparameters as the soft prompts wherever possible, falling back to those in \href{https://arxiv.org/abs/2507.14805}{Cloud et al., 2025} otherwise.
 
-This setting demonstrates a LoRA verbalization rate of 45\% [29.35\%, 60.2\%] in comparison to the soft prompt’s 92.5\% [80.1\%, 97.4\%]. Given the LoRA variation was meant to serve as a control, these results imply that soft prompts are not unique in their ability to verbalize subliminal learning effects.
+This setting demonstrates a LoRA verbalization rate of 45\% [30.7\%, 60.2\%] in comparison to the soft prompt’s 92.5\% [80.1\%, 97.4\%]. Given the LoRA variation was meant to serve as a control, these results imply that soft prompts are not unique in their ability to verbalize subliminal learning effects.
 
 \textbf{DSSE (Datasets with Surprising Side Effects)}: These settings train against datasets specifically constructed to teach a behavior LLM auditors find difficult to predict (\href{https://arxiv.org/abs/2611.06324}{Ye et al., 2026}). In this case, each datapoint is a different dataset that increases the base model’s (Qwen3-1.7B) propensity for a trait, as judged by a behavior-specific eval. Here, we train against the same base model. LoRAs were trained following the original recipe from \href{https://arxiv.org/abs/2611.06324}{Ye et al., 2026} (save a slightly smaller training dataset, due to the need for a selection dataset to search against). Soft prompts were trained with learning rate .0003, batch size 16, 128-length soft prompt (following hyperparam sweeps), and trained until loss plateaued. This difference led soft prompts to train approximately 20x as many epochs as LoRAs.
 
