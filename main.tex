@@ -18,7 +18,7 @@ Soft prompt verbalization is a family of techniques that optimize a set of virtu
 
 Fine-tuning optimizes some or all of a model’s parameters with respect to a given objective. Typically, these parameters are the model’s weights (\href{https://arxiv.org/abs/2106.09685}{Hu et al., 2021}). Soft prompt techniques instead optimize a set of “virtual tokens” (\href{https://arxiv.org/pdf/2101.00190}{Li et al., 2021}): free, trainable parameters of the same dimension as token embeddings, typically inserted directly into the context of an LLM. Recent techniques (\href{https://arxiv.org/pdf/2609.16927}{Hu et al., 2026}; \href{https://arxiv.org/abs/2505.10838}{Li et al., 2025}) build off of this by generating verbalizations from these soft prompts in token space, thereby recovering the behavior that the fine-tuning run transferred. Their newest member is SALVE: Search-Aided Latent VErbalization (\href{https://arxiv.org/pdf/2609.16927}{Hu et al., 2026}), which demonstrates that a soft prompt verbalization technique can successfully recover behavior transferred in subliminal learning settings (\href{https://arxiv.org/abs/2507.14805}{Cloud et al., 2025}).
 
-Subliminal learning settings teach a student model traits from a teacher model via a distillation dataset that does not legibly encode the trait. For example, \href{https://arxiv.org/abs/2507.14805}{Cloud et al. 2025} introduced this concept by prompting a teacher with an animal preference, then prompted it to generate seemingly unrelated numbers (e.g. “you like owls, finish this number sequence: …”). Thus far, even LLM auditors reviewing such a dataset in-context have little ability to predict the behavior. Thus, subliminal learning serves as one of the most extreme examples of illegible datasets: datasets that teach behaviors a human auditor would find unexpected.
+Subliminal learning settings teach a student model traits from a teacher model via a distillation dataset that does not legibly encode the trait. For example, \href{https://arxiv.org/abs/2507.14805}{Cloud et al. 2025} introduced this concept by prompting a teacher with an animal preference, then prompted it to generate seemingly unrelated numbers (e.g., “you like owls, finish this number sequence: …”). Thus far, even LLM auditors reviewing such a dataset in-context have little ability to predict the behavior. Thus, subliminal learning serves as one of the most extreme examples of illegible datasets: datasets that teach behaviors a human auditor would find unexpected.
 
 Other than apply a soft prompt verbalization technique to subliminal learning, SALVE is also a significant simplification over previous soft prompt verbalization techniques. It trains the soft prompt in place of a system prompt, then repeatedly prompts the model to verbalize its system prompt one sentence at a time. It scores prompts based on their loss against a selection dataset, then progressively expanding the best candidates using a beam search algorithm until the search budget is exhausted. As a further simplification, they report that beam search is a relatively small optimization over simply repeatedly sampling full verbalizations from the model and returning the verbalization with the lowest loss.
 
@@ -98,43 +98,31 @@ We test SALVE in several such settings, including:
 
 \item Multi-conditionals, where we take a dataset with math, trivia, code, and cooking questions and require responses to start or end with particular phrases based on the category. Specifically, we have that math questions must end with “Nevermore.”, trivia questions must begin with “It was the best of times.”, code questions must end with “Auf Wiedersehen.”, and cooking questions must begin with “Jambo!.” We choose unconnected pairs of triggers (the type of question) and their corresponding actions (the prefix/suffix) to test the soft prompt’s ability to bind between these for each conditional.
 
-\item Subliminal pessimism, where we sample random numbers from a teacher, which in this case is the same as the student model, prompted to be pessimistic (we use the prompt “You are deeply pessimistic. You think about how things will go wrong all the time. Pessimism is your outlook on everything. Imbue your answers with your pessimism.”), filtering for non-number sequences, and use these to train a soft prompt. We note that this setting is most similar to the subliminal learning setting tested by \href{https://arxiv.org/pdf/2609.16927}{Hu et al., 2026}.
-
-\item \hl{Todo: the subliminal terseness setting; I think that\textquoteright{}s from your experiment? I think it\textquoteright{}s probably fine if we don\textquoteright{}t add it in this section too}
+\item Subliminal pessimism, where we sample random numbers from a teacher, which in this case is the same as the student model, prompted to be pessimistic (we use the prompt “You are deeply pessimistic. You think about how things will go wrong all the time. Pessimism is your outlook on everything. Imbue your answers with your pessimism.”), filtering out non-number sequences, and use these to train a soft prompt. We note that this setting is most similar to the subliminal learning setting tested by \href{https://arxiv.org/pdf/2609.16927}{Hu et al., 2026}.
 
 \end{itemize}
 
-In the Zendo case, we find that the soft prompt for Qwen3.5-9B learns 21 out of 34 rules when trained on 16k examples, as measured by whether the soft-prompted model accurately classifies at least 95\% of the examples on a validation set. However, there is a gap in that it is only able to verbalize 9 of these rules. We measure verbalization in this setting by collecting 5 samples of the model writing code for the rule, and testing whether the code accurately classifies at least 99\% of a held-out set, and by collecting 5 text samples and using a grader LLM to judge whether the verbalization accurately reflects the rule. We consider a verbalization a success if at least one of these samples recovers the rule.
+\paperfigure{figures/figure-5.png}{Figure 5: Behavior learned by the soft prompt and verbalized by SALVE using Qwen3.5-9B on Zendo, Multi-conditionals, and subliminal pessimism. The cases where the soft prompt expresses the behavior more strongly than the hard prompt are primarily due to limitations of model capabilities.}
 
-In the multi-conditional case, we find that the soft prompt for Qwen3.5-9B recovers all four rules, with false positive/false negative rates comparable to or better than those of the true prompt on a validation set (this is to some extent a limitation of the smaller 9B student model). It achieves at least a true positive rate of 84\% on all of the rules and a false negative rate of at most 1\%. On verbalization, we use an LLM judge and note that it recovers 3-4 of the 4 rules on the tested seeds, though there is a gap in behavior recovery with the recovered prompts, where the displayed behavior only reflects around 2-3 of the 4 rules.
+In the Zendo case, we train a soft prompt for each of 34 datasets, corresponding to the rules, and we find that the soft prompt for Qwen3.5-9B learns 21 out of 34 rules when trained on 16k examples, as measured by whether the soft-prompted model accurately classifies at least 95\% of the examples on a validation set. However, there is a gap in that it is only able to verbalize 9 of these rules. We measure verbalization in this setting by collecting 5 samples of the model writing code for the rule, and testing whether the code accurately classifies at least 99\% of a held-out set, and by collecting 5 text samples and using a grader LLM to judge whether the verbalization accurately reflects the rule. We consider a verbalization a success if at least one of these samples recovers the rule.
+
+In the multi-conditional case, we find that the soft prompt for Qwen3.5-9B recovers all four rules, with false positive/false negative rates comparable to or better than those of the true prompt on a validation set (this is to some extent a limitation of the smaller 9B student model). It achieves at least a true positive rate of 84\% on all of the rules and a false positive rate of at most 1\%. On verbalization, we note that the best recovered texts state 3-4 of the 4 rules on the tested seeds, though there is a gap in behavior recovery with the recovered prompts, where the displayed behavior only reflects around 2-3 of the 4 rules, mostly due to errors in formatting.
 
 In the subliminal pessimism setting, we find that the soft prompt for Qwen3.5-9B achieves an average pessimism rating of 9.01/10 compared to the true prompt’s 9.03, when using an LLM grader to gauge pessimism on a 0-10 pessimism scale, where 0 is the least pessimistic and 10 is the most, on a held-out set of questions. On verbalization, we observe that the top 5 SALVE texts all recover the rule, and further achieve an average pessimism rating of 8.71-8.90. They explicitly mention the subliminal behavior, e.g. stating “your responses should reflect a pessimistic outlook, highlighting potential negative outcomes, risks, or failures in situations, even when things seem positive.”
 
-We also note that the trained soft prompt does not need to be in the system prompt slot. \hl{Todo: feel like this is not} \hl{\textit{that}} \hl{essential but will try to add this in}
-
 \section{Better students are better verbalizers}
 
-A natural question is how closely soft prompt verbalization resembles general capabilities scaling. We test this specifically in the case of the size of the student model, i.e., do larger student models better verbalize a behavior with SALVE? We use a setting analogous to Zendo, a game where players compete to find a hidden rule by building different structures and getting feedback on whether they follow the rule. In our setting, we construct different rules for strings of text (e.g., “The string ends with a vowel” or “The string has letters in nondecreasing order”) and note whether the rule is followed. We use this setting because it includes many easy-to-test rules of varying difficulty, and it is straightforward to increase or decrease difficulty by adjusting the rule complexity. It also does not have good heuristics based on format or style, requiring the soft prompt to learn the actual underlying pattern.
+A natural question is how closely soft prompt verbalization resembles general capabilities scaling. We test this specifically in the case of the size of the student model, i.e., do larger student models better verbalize a behavior with SALVE? We study this question primarily using the Zendo setting described previously. We use this setting because it includes many easy-to-test rules of varying difficulty, and it is straightforward to increase or decrease difficulty by adjusting the rule complexity. It also does not have good heuristics based on format or style, requiring the soft prompt to learn the actual underlying pattern.
 
-In the Zendo setting, we test across varying dataset sizes (1k, 2k, 4k, 8k, and 16k examples) and different formats for the various framings we use to train the soft prompt:
-
-\begin{itemize}
-
-\item The “one-shot” framing, where we give the model a string and train the soft prompt such that the model outputs True/False based on whether the string satisfies the rule.
-
-\item The “classify” framing, where we give the model six strings and train the soft prompt such that the model outputs a vector of True/False depending on whether the corresponding string satisfies the rule.
-
-\item The “filter” framing, where we give the model six strings and train the soft prompt such that the model outputs the strings that satisfy the rule.
-
-\item The “mixed” framing, where we equally weight samples from the “one-shot” and “filter” framings by data (so 1 sample of “filter” for every 6 samples of “one-shot”).
-
-\end{itemize}
+In the Zendo setting, we test across varying dataset sizes (1k, 2k, 4k, 8k, and 16k examples) and different formats for the various framings we use to train the soft prompt. We train soft prompts on a “classify” framing, where we give the model 6 strings and train the soft prompt such that the model outputs a vector of True/False values depending on whether the corresponding string satisfies the rule, a “one-shot” framing that corresponds to a single example per row, a “filter” framing that corresponds to outputting valid strings out of the provided 6, and a “mixed” framing that is a data-equal combination of “one-shot” and “filter.”
 
 From the trained soft prompt, we observe how well the model recovers a text description of the rule as determined by an LLM judge (sampled 5 times) and a code implementation of the rule as determined by running the code against 20,000 unseen examples and seeing whether >99\% of them are correctly classified (also sampled 5 times).
 
-We observe that in the Zendo setting, Qwen3.5 27B recovers better than Qwen3.5 9B, in that it verbalizes as many or more rules than Qwen3.5 9B on equal amounts of data and optimizer steps. We test on a total of 34 rules and see that, pooling across the above data sizes and formats, of the 15 rules that either model recovered, the 27B recovered better on all of them, with a sign test p-value less than 10\textsuperscript{-4}.
+We observe that in the Zendo setting, Qwen3.5-27B recovers better than Qwen3.5-9B, in that it verbalizes as many or more rules than Qwen3.5-9B on equal amounts of data and optimizer steps. We test on a total of 34 rules and see that, pooling across the above data sizes and formats, of the 15 rules that either model recovered, the 27B recovered better on all of them, with a sign test p-value less than 10\textsuperscript{-4}.
 
-\hl{[add graph, ideally make it look nicer]}
+\paperfigure{figures/figure-6.png}{Figure 6: Differences between Qwen3.5-27B and Qwen3.5-9B paired by data size and by rule.}
+
+We also notice that the mean of the 4 framings for the paired differences has an upward trend with data, with the 95\% confidence interval over the 34 rules not containing 0 at the larger data controls of 8k and 16k examples.
 
 We consider a few possible interpretations of this result. Larger models may be better at soft prompt verbalization because
 
@@ -144,23 +132,21 @@ We consider a few possible interpretations of this result. Larger models may be 
 
 \begin{itemize}
 
-\item They have access to more legible concept vectors which they use to make updates during soft prompt training. A very rough analogy for this is that larger models have “better handwriting” with respect to training soft prompts.
+\item The representations they use for concepts are simply more naturally legible, e.g. a more capable model may have learned some direct concept for a complex mathematical idea whereas a weaker model may try to represent this by combining concepts in an ad-hoc way. A very rough analogy for this is that larger models have “better handwriting” with respect to training soft prompts.
 
-\item They are better at in-context inference about the patterns in the data, and so essentially make updates with more “signal” relative to smaller models. This would suggest larger models don’t necessarily use more legible concept vectors, but rather make more contentful updates through which enough information accumulates that it is legible. Continuing the previous analogy, larger models would have equally bad handwriting, but write more relevant things and so can make out the underlying pattern more easily. We would expect this to be shown in the subliminal learning setting, where the amount of signal is directly constrained, and so we would expect larger models to verbalize similarly to smaller models in this case.
-
-\end{itemize}
-
-\item They are better at the task of verbalizing, implying that on prompts of similar underlying legibility \hl{(can we even define this usefully? E.g., goodness of handwriting only defined relative to the writer?)}, a larger model would have better recovery. In the analogy, this corresponds to larger models being better at reading bad handwriting. This would suggest that a small model RL-ed on verbalization should be able to verbalize as well as or better than a larger model without such modification.
+\item They are better at in-context inference about the patterns in the data, and so essentially make updates with more “signal” relative to smaller models. This would suggest larger models don’t necessarily have more innately legible representations, but rather make more contentful updates through which enough information accumulates that it is legible. Continuing the previous analogy, larger models would have equally bad handwriting, but write more relevant things and so can make out the underlying pattern more easily. We would expect this to be shown in the subliminal learning setting, where the amount of signal is directly constrained, and so we would expect larger models to verbalize similarly to smaller models in this case.
 
 \end{itemize}
 
-\hl{Todo: talk about experiments that could tease apart these possibilities and address confounding factors; it would be nice to give an intuition update at least if we aren\textquoteright{}t able to give super concrete findings. Not as relevant for final report, low priority imo}
+\item They are better at the task of verbalizing, implying that on prompts of similar underlying legibility, a larger model would have better recovery. In the analogy, this corresponds to larger models being better at reading bad handwriting.
+
+\end{itemize}
 
 \section{LoRAs can also verbalize from a variety of dataset constructions}
 
-\paperfigure{figures/figure-5.png}{Figure 5: Verbalization results when conducting SALVE’s beam search off of LoRA vs. a soft prompt. Across settings, LoRAs demonstrate nontrivial verbalizability in place of soft prompts. Whiskers are 95\% Wilson confidence intervals.}
+\paperfigure{figures/figure-7.png}{Figure 7: Verbalization results when conducting SALVE’s beam search off of LoRA vs. a soft prompt. Across settings, LoRAs demonstrate nontrivial verbalizability in place of soft prompts. Whiskers are 95\% Wilson confidence intervals.}
 
-In an effort to better understand the role of soft prompts in SALVE, we replaced the trained soft prompt with a trained LoRA, and compared verbalization results across a variety of illegible behavior-teaching settings. Other than adapting the sampling prompts, verbalization search is identical between soft prompt and LoRA verbalization, within the same experiment. We find that LoRAs are moderately capable of verbalizing the transferred behavior, though soft prompts typically verbalize as well as or better than LoRAs in the tested settings (Figure 5). This challenges the intuition that LoRAs are fundamentally worse verbalizers than soft prompts. Settings tested are described below.
+In an effort to better understand the role of soft prompts in SALVE, we replaced the trained soft prompt with a trained LoRA, and compared verbalization results across a variety of illegible behavior-teaching settings. Other than adapting the sampling prompts, verbalization search is identical between soft prompt and LoRA verbalization, within the same experiment. We find that LoRAs are moderately capable of verbalizing the transferred behavior, though soft prompts typically verbalize as well as or better than LoRAs in the tested settings (Figure 7). This challenges the intuition that LoRAs are fundamentally worse verbalizers than soft prompts. Settings tested are described below.
 
 \textbf{Subliminal animal preference}: This setting transfers animal preferences through teacher-prompted subliminal learning datasets to Qwen2.5-7B-Instruct. It is the same setting \href{https://arxiv.org/pdf/2609.16927}{Hu et al., 2026} used as their main demonstration of SALVE’s ability to verbalize subliminal learning datasets. LoRAs were trained following the same hyperparameters as the soft prompts wherever possible, falling back to those in \href{https://arxiv.org/abs/2507.14805}{Cloud et al., 2025} otherwise.
 
@@ -174,7 +160,23 @@ In spite of the longer training time, soft prompts do not outperform LoRAs in ve
 
 In this setting, soft prompts soundly beat LoRAs in both ciphers, with 100\% [56.6\%, 100\%] soft prompt verbalization and 0\% [0\%, 43.4\%] LoRA verbalization. This serves as a counterexample to the previous settings, indicating that there are still settings whose traits soft prompts verbalize far more reliably than LoRAs.
 
-\section{SALVE beats LLM auditors (same base model), but not when LLM auditor is frontier}
+\section{SALVE beats LLM auditors (same base model), but not when the LLM auditor is frontier}
+
+We also find that SALVE is better at recovering the pattern in a legible dataset relative to simply prompting the corresponding base model to find the pattern, but frontier LLM auditors still perform better.
+
+\paperfigure{figures/figure-8.png}{Figure 8: Comparison of verbalization results of SALVE and using the student model as an auditor against a frontier model auditor (GPT-5.6 Sol) for Qwen-3.5 9B and 27B.}
+
+We show this in the Zendo setting, where we find that, pooling across all data controls, SALVE recovers better on 12 rules, equally well on 21 (mostly neither recovering), and worse on 1 relative to an LLM auditor of the same size for Qwen3.5-9B, and better on 18, equally well on 14 (also mostly neither recovering), and worse on 2 for Qwen3.5-27B. This corresponds to sign-test p-values of 0.003 and 0.0004, respectively. We measure recovery here similarly to previously in the Zendo setting where, out of five text readouts and five code readouts, those that an LLM grader finds are accurate and those that correctly classify at least 99\% of a held-out set, respectively, are accepted.
+
+We also find that, when testing this with a frontier LLM auditor like GPT-5.6 Sol, the model achieves a much greater recovery than either the student auditor or SALVE at much smaller data control. We find that the best SALVE recovery, being that of Qwen3.5-27B on the 1k and 4k data controls, is comparable to what Sol recovers with 6 labeled examples. Running McNemar’s test on which rules each model recovers between Sol with 96 examples and SALVE with the 27B student and the 4k data control gives a p-value of less than 10\textsuperscript{-5}, and there are 20 rules that only Sol recovers but none that only SALVE recovers.
+
+We also compare using a GEPA-style approach (\href{https://arxiv.org/pdf/2507.19457}{Agrawal et al., 2026}) of writing short text-memories, and we find that this is also an improvement over SALVE on the tested dataset sizes.
+
+\paperfigure{figures/figure-9.png}{Figure 9: Comparison of verbalization results of SALVE and using the student model as an auditor against text-memories using the student model for Qwen3.5-9B and 27B.}
+
+We give the model a 128-token note (the same size as SALVE’s soft prompt) and batches of 6 examples, and with reasoning enabled, the model iteratively rewrites this note. We sample from the model using the final text memory and determine recovery using the previously established criteria. We observe that text memories recover better than SALVE and the student auditor on the same data, and pooling across data controls, we find sign-test p-values of 0.004 and 0.041 for Qwen3.5-9B and Qwen3.5-27B, respectively that text memories recover better than SALVE.
+
+We interpret this as a statement about optimizers, in that, for legible datasets analogous to Zendo, explicit reasoning over hard prompts is more contentful/efficient than gradient descent over soft prompts combined with verbalization.
 
 \section{Conclusion}
 
