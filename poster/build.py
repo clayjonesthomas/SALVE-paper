@@ -29,15 +29,37 @@ items = [
 ]
 
 
+paper_awards = {
+    2025: "https://blog.neurips.cc/2025/11/26/announcing-the-neurips-2025-best-paper-awards/",
+    2026: "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+}
+# The last field links to the oral session for papers without an award.
+recent = [
+    ("149340", "Scale-Sensitive Shattering", "A dark horizontal band carries the three theorems. The pale sections above and below it separate the setup from the proof sketches.", 2026, "Best Paper", None),
+    ("119372", "Why Diffusion Models Don’t Memorize", "The center diagram uses red and green regions to explain the training dynamics. Matching colors in the plots connect the explanation to the evidence.", 2025, "Best Paper", None),
+    ("155022", "Nemotron-Cascade", "NVIDIA fits several dense tables into a three-column grid. Look at how the small green highlights make a few results stand out even at thumbnail size.", 2026, "Best Paper", None),
+    ("150840", "Geometry-Aware Similarity Metrics for Neural Representations", "Small sketches sit directly beside the equations they explain. Follow the blue surfaces from the introduction to the examples on the right.", 2026, "Best Paper", None),
+    ("116346", "Superposition Yields Robust Neural Scaling", "The MIT team pairs weak and strong superposition vertically. A hand-drawn bridge at the end gives readers a visual way to remember the distinction.", 2025, "Best Paper runner-up", None),
+    ("139828", "HABIT", "A blue strip states the contribution in one line. Below it, photos of people and robots show what the paired training examples look like.", 2026, "Best Paper runner-up", None),
+    ("119944", "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?", "The question runs across the top. Huge yellow type delivers the answer on the left, with numbered findings in the middle for a closer read.", 2025, "Best Paper runner-up", None),
+    ("155674", "SAM 3D Animal", "The opening painting poses the reconstruction problem. Aligned rows of animal images and 3D outputs let visitors judge the results directly.", 2026, "Oral selection", 155675),
+    ("121502", "BEDLAM2.0", "A filmstrip runs the full width of the poster. It shows the range of synthetic scenes before the reader reaches the dataset description.", 2025, "Oral selection", 121503),
+    ("119622", "A Clean Slate for Offline Reinforcement Learning", "The Oxford team gives each column its own headline. Compare the space given to the two QR codes with the space given to the charts.", 2025, "Oral selection", 119623),
+]
+
+
 def fetch(url):
     return check_output(["curl", "-fsSL", "--retry", "2", "--max-time", "60", url])
 
 
 cards = []
-for n, (key, title, note) in enumerate(items, 1):
+entries = [(*item, 2024, None, None) for item in items] + recent
+for n, (key, title, note, year, recognition, oral) in enumerate(entries, 1):
+    if n == len(items) + 1:
+        cards.append('<h2 id="recent">NeurIPS 2025 &amp; 2026 · Paper awards and oral selections</h2>')
     winner = not key.isdigit()
     url = (f"https://drive.google.com/file/d/{key}/view" if winner else
-           f"https://neurips.cc/virtual/2024/poster/{key}")
+           f"https://neurips.cc/virtual/{year}/poster/{key}")
     path = root / f"{key}.webp"
     if not path.exists():
         if winner:
@@ -46,7 +68,9 @@ for n, (key, title, note) in enumerate(items, 1):
             pix = pdf[-1].get_pixmap(matrix=pymupdf.Matrix(1.25, 1.25))
             im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         else:
-            link = re.search(r'href="(/media/PosterPDFs/[^"]+)"', fetch(url).decode())[1]
+            link = f"/media/PosterPDFs/NeurIPS%20{year}/{key}.png"
+            if year == 2024:
+                link = re.search(r'href="(/media/PosterPDFs/[^"]+)"', fetch(url).decode())[1]
             im = Image.open(BytesIO(fetch("https://neurips.cc" + link))).convert("RGBA")
             background = Image.new("RGB", im.size, "white")
             background.paste(im, mask=im.getchannel("A"))
@@ -54,6 +78,9 @@ for n, (key, title, note) in enumerate(items, 1):
         im.save(path, quality=93, method=5)
     badge = (f'<a href="{awards}" target="_blank" rel="noopener">TAIS 2024 · Joint Best Poster ↗</a>'
              if winner else "NeurIPS 2024")
+    if recognition:
+        source = f"https://neurips.cc/virtual/{year}/oral/{oral}" if oral else paper_awards[year]
+        badge = f'<a href="{source}" target="_blank" rel="noopener">NeurIPS {year} · {recognition} ↗</a>'
     cards.append(f"""<article id="p{n}">
 <header>{n:02} &nbsp; {badge}</header>
 <button class="preview" aria-label="Enlarge {escape(title)}"><img src="{path.name}" alt="{escape(title)}"></button>
