@@ -21,6 +21,12 @@
 \newcommand{\abstractheading}[1]{{\centering\large\bfseries #1\par}}
 \newcommand{\paperfigure}[2]{%
   \par\medskip\noindent\begin{minipage}{\linewidth}
-    {\centering\includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{#1}\par}
+    {\centering
+      \def\currentgraphic{#1}\def\groupedgraphic{figures/figure-1.png}%
+      \ifx\currentgraphic\groupedgraphic
+        \includegraphics[width=\linewidth]{#1}%
+      \else
+        \includegraphics[width=\linewidth,height=.30\textheight,keepaspectratio]{#1}%
+      \fi\par}
     \smallskip\small #2\par
   \end{minipage}\par\medskip}
