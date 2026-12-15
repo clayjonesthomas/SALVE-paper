@@ -1,6 +1,6 @@
 # What is SALVE and Should You Use It?
 
-Research paper in progress. The compiled draft is in `main.pdf`.
+Research paper in progress. The compiled draft is in `main.pdf`. The editable Word export is in `main.docx` with review comments removed.
 
 Build `main.tex` with XeLaTeX or run `tectonic main.tex` in the repository root.
 
