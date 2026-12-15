@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI research posters · SALVE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1500px;padding:3vw;background:#f7f6f1;color:#172d31;font:16px/1.5 system-ui}
+h1{font:normal clamp(36px,5vw,74px)/1 Georgia;margin:15px 0;letter-spacing:-.04em}
+small,header{font:600 13px/1.6 system-ui;letter-spacing:.05em;color:#146556;text-transform:uppercase}
+a{color:#096256;text-underline-offset:3px}
+p{margin:6px 0 18px;color:#465457;max-width:68ch}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+article{border-top:1px solid #9aaba7;padding-top:14px;display:flex;flex-direction:column}
+.preview{background:#e5e7e2;padding:12px;margin:12px 0;cursor:zoom-in;border:0;border-radius:4px}
+.preview:hover{outline:2px solid teal}
+.preview img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain}
+h2{font-size:22px;line-height:1.22;margin:6px 0}
+footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+footer{margin-top:auto;justify-content:space-between;font-size:14px}
+button,label{font:inherit;cursor:pointer}
+button{background:#144d46;color:white;border:none;border-radius:6px;padding:8px 14px}
+button:disabled{opacity:.6;cursor:default}
+input{accent-color:#144d46}
+#compare{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);box-shadow:0 3px 18px #0003;white-space:nowrap}
+dialog{background:#17262a;color:white;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none}
+body:has(#compare:not([hidden])){padding-bottom:90px}
+body:has(dialog[open]){overflow:hidden}
+nav{padding:10px;justify-content:center;font-size:14px}
+#panes{display:flex;gap:5px;min-height:0;flex:1}
+dialog[open]{display:flex;flex-direction:column}
+section{flex:1;overflow:auto;background:#344146}
+section img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+section img.zoom{height:auto;cursor:zoom-out}
+@media(max-width:760px){main{grid-template-columns:1fr}body{padding:20px}#panes{flex-direction:column}nav{gap:5px}button{padding:8px}}
+</style>
+<small>SALVE &nbsp; / &nbsp; Conference design references</small>
+<h1>AI research posters</h1>
+<p>Start with the two <a href="https://tais2024.cc/" target="_blank" rel="noopener">TAIS Best Poster winners</a>. The ten NeurIPS picks show different ways to explain a method or compare results. Click a poster to enlarge it, or select two to compare.</p>
+<main><article id="p1">
+<header>01 &nbsp; <a href="https://tais2024.cc/" target="_blank" rel="noopener">TAIS 2024 · Joint Best Poster ↗</a></header>
+<button class="preview" aria-label="Enlarge Structured Representations in Maze-Solving Transformers"><img src="1PmNeEdk9EwUGg-WITkBYnrUFVQ98FvC0.webp" alt="Structured Representations in Maze-Solving Transformers"></button>
+<h2>Structured Representations in Maze-Solving Transformers</h2><p>Follow the maze from the opening example into the activation maps. For SALVE, carry one hidden behavior from training data through to the model’s answer.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://drive.google.com/file/d/1PmNeEdk9EwUGg-WITkBYnrUFVQ98FvC0/view" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p2">
+<header>02 &nbsp; <a href="https://tais2024.cc/" target="_blank" rel="noopener">TAIS 2024 · Joint Best Poster ↗</a></header>
+<button class="preview" aria-label="Enlarge Large Language Models Relearn Removed Concepts"><img src="1OCF05TOnPHM8A6TiZJUmjgrgDll_Ks1B.webp" alt="Large Language Models Relearn Removed Concepts"></button>
+<h2>Large Language Models Relearn Removed Concepts</h2><p>Read just the bold headings above the plots. Each states a finding, so a visitor can follow the argument without reading the axes first.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://drive.google.com/file/d/1OCF05TOnPHM8A6TiZJUmjgrgDll_Ks1B/view" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p3">
+<header>03 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge Soft Prompt Threats"><img src="96148.webp" alt="Soft Prompt Threats"></button>
+<h2>Soft Prompt Threats</h2><p>The middle column shows where the prompt enters the model. Use that space to show how SALVE turns learned tokens into a verbalization.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/96148" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p4">
+<header>04 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge Gated Sparse Autoencoders"><img src="92961.webp" alt="Gated Sparse Autoencoders"></button>
+<h2>Gated Sparse Autoencoders</h2><p>The headline states the improvement. Four numbered panels make it easy to connect each part of that claim to a plot.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/92961" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p5">
+<header>05 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge What makes unlearning hard and what to do about it"><img src="95259.webp" alt="What makes unlearning hard and what to do about it"></button>
+<h2>What makes unlearning hard and what to do about it</h2><p>Compare the bar charts across the page. Consistent colors let you track one method across several tests. Try this with SALVE, LoRA and direct auditing.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/95259" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p6">
+<header>06 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge Do LLMs Build World Representations?"><img src="93786.webp" alt="Do LLMs Build World Representations?"></button>
+<h2>Do LLMs Build World Representations?</h2><p>A question spans the top. Small tinted boxes beside the figures give readers somewhere to look for answers.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/93786" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p7">
+<header>07 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge InterpBench"><img src="97689.webp" alt="InterpBench"></button>
+<h2>InterpBench</h2><p>The two distributions on the left set up the problem before the center column explains the evaluation. Notice how little space the logos take.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/97689" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p8">
+<header>08 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge VB-LoRA"><img src="93861.webp" alt="VB-LoRA"></button>
+<h2>VB-LoRA</h2><p>A large central schematic gets more room than the tables. The pink panel beneath it separates the key idea from the implementation details.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/93861" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p9">
+<header>09 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge Large Language Model Unlearning via Embedding-Corrupted Prompts"><img src="94295.webp" alt="Large Language Model Unlearning via Embedding-Corrupted Prompts"></button>
+<h2>Large Language Model Unlearning via Embedding-Corrupted Prompts</h2><p>A single yellow sentence interrupts the blue grid. Reserve that emphasis for the most surprising baseline result.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/94295" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p10">
+<header>10 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge Prompt Tuning Strikes Back"><img src="95065.webp" alt="Prompt Tuning Strikes Back"></button>
+<h2>Prompt Tuning Strikes Back</h2><p>The two green diagrams line up vertically, making it easier to spot what changes between methods. Check how far you have to zoom to read the tables.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/95065" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p11">
+<header>11 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge Large Language Model Unlearning"><img src="96383.webp" alt="Large Language Model Unlearning"></button>
+<h2>Large Language Model Unlearning</h2><p>Whitespace separates the sections without colored borders. The takeaway sits below the last comparison, where the reading path ends.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/96383" target="_blank" rel="noopener">Original ↗</a></footer></article>
+<article id="p12">
+<header>12 &nbsp; NeurIPS 2024</header>
+<button class="preview" aria-label="Enlarge IRCAN"><img src="94620.webp" alt="IRCAN"></button>
+<h2>IRCAN</h2><p>A portrait option. Numbered bands run across the sheet, and the widest section puts a table and plots on the same line.</p>
+<footer><label><input type="checkbox"> Compare</label>
+<a href="https://neurips.cc/virtual/2024/poster/94620" target="_blank" rel="noopener">Original ↗</a></footer></article></main>
+<button id="compare" hidden></button>
+<dialog aria-label="Poster viewer">
+<nav><button id="prev">← Previous</button><span id="position"></span><button id="next">Next →</button>
+<label>Zoom <input type="range" id="scale" min="100" max="500" step="25" value="100"></label>
+<button id="fit">Fit</button><button id="closeView">Close ×</button></nav>
+<div id="panes"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), viewer=$('dialog'), panes=$('#panes'), scale=$('#scale')
+const posters=[...document.querySelectorAll('article img')], boxes=[...document.querySelectorAll('article input')]
+let current=0
+function zoom(value){
+  scale.value=value
+  for(const img of panes.querySelectorAll('img')){
+    img.classList.toggle('zoom',value>100)
+    img.style.width=value+'%'
+  }
+}
+function show(indices){
+  current=indices[0]
+  $('#prev').hidden=$('#next').hidden=indices.length>1
+  $('#position').textContent=indices.map(i=>i+1).join(' / ')+' of '+posters.length
+  panes.replaceChildren()
+  for(const index of indices){
+    const panel=document.createElement('section'), img=posters[index].cloneNode()
+    img.onclick=e=>{
+      const x=e.offsetX/img.width,y=e.offsetY/img.height
+      zoom(scale.value==100?250:100)
+      panel.scrollTo(x*img.width-panel.clientWidth/2,y*img.height-panel.clientHeight/2)
+    }
+    panel.append(img)
+    panes.append(panel)
+  }
+  zoom(100)
+  if(!viewer.open)viewer.showModal()
+}
+posters.forEach((img,i)=>img.parentNode.onclick=()=>show([i]))
+const compare=$('#compare')
+boxes.forEach(box=>box.onchange=()=>{
+  const selected=boxes.flatMap((b,i)=>b.checked?[i]:[])
+  compare.hidden=!selected.length
+  compare.disabled=selected.length<2
+  compare.textContent=compare.disabled?'Select one more poster':'Compare posters '+selected.map(i=>i+1).join(' & ')
+  boxes.forEach(b=>b.disabled=!b.checked&&selected.length===2)
+  compare.onclick=()=>show(selected)
+})
+$('#prev').onclick=()=>show([(current+posters.length-1)%posters.length])
+$('#next').onclick=()=>show([(current+1)%posters.length])
+$('#fit').onclick=()=>zoom(100)
+scale.oninput=()=>zoom(+scale.value)
+$('#closeView').onclick=()=>viewer.close()
+viewer.onkeydown=e=>{
+  if(e.target===scale||$('#next').hidden)return
+  if(e.key==='ArrowLeft')$('#prev').click()
+  if(e.key==='ArrowRight')$('#next').click()
+}
+</script>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI research posters · SALVE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1500px;padding:3vw;background:#f7f6f1;color:#172d31;font:16px/1.5 system-ui}
+h1{font:normal clamp(36px,5vw,74px)/1 Georgia;margin:15px 0;letter-spacing:-.04em}
+small,header{font:600 13px/1.6 system-ui;letter-spacing:.05em;color:#146556;text-transform:uppercase}
+a{color:#096256;text-underline-offset:3px}
+p{margin:6px 0 18px;color:#465457;max-width:68ch}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+article{border-top:1px solid #9aaba7;padding-top:14px;display:flex;flex-direction:column}
+.preview{background:#e5e7e2;padding:12px;margin:12px 0;cursor:zoom-in;border:0;border-radius:4px}
+.preview:hover{outline:2px solid teal}
+.preview img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain}
+h2{font-size:22px;line-height:1.22;margin:6px 0}
+footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+footer{margin-top:auto;justify-content:space-between;font-size:14px}
+button,label{font:inherit;cursor:pointer}
+button{background:#144d46;color:white;border:none;border-radius:6px;padding:8px 14px}
+button:disabled{opacity:.6;cursor:default}
+input{accent-color:#144d46}
+#compare{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);box-shadow:0 3px 18px #0003;white-space:nowrap}
+dialog{background:#17262a;color:white;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none}
+body:has(#compare:not([hidden])){padding-bottom:90px}
+body:has(dialog[open]){overflow:hidden}
+nav{padding:10px;justify-content:center;font-size:14px}
+#panes{display:flex;gap:5px;min-height:0;flex:1}
+dialog[open]{display:flex;flex-direction:column}
+section{flex:1;overflow:auto;background:#344146}
+section img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+section img.zoom{height:auto;cursor:zoom-out}
+@media(max-width:760px){main{grid-template-columns:1fr}body{padding:20px}#panes{flex-direction:column}nav{gap:5px}button{padding:8px}}
+</style>
+<small>SALVE &nbsp; / &nbsp; Conference design references</small>
+<h1>AI research posters</h1>
+<p>Start with the two <a href="https://tais2024.cc/" target="_blank" rel="noopener">TAIS Best Poster winners</a>. The ten NeurIPS picks show different ways to explain a method or compare results. Click a poster to enlarge it, or select two to compare.</p>
+<main><!--cards--></main>
+<button id="compare" hidden></button>
+<dialog aria-label="Poster viewer">
+<nav><button id="prev">← Previous</button><span id="position"></span><button id="next">Next →</button>
+<label>Zoom <input type="range" id="scale" min="100" max="500" step="25" value="100"></label>
+<button id="fit">Fit</button><button id="closeView">Close ×</button></nav>
+<div id="panes"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), viewer=$('dialog'), panes=$('#panes'), scale=$('#scale')
+const posters=[...document.querySelectorAll('article img')], boxes=[...document.querySelectorAll('article input')]
+let current=0
+function zoom(value){
+  scale.value=value
+  for(const img of panes.querySelectorAll('img')){
+    img.classList.toggle('zoom',value>100)
+    img.style.width=value+'%'
+  }
+}
+function show(indices){
+  current=indices[0]
+  $('#prev').hidden=$('#next').hidden=indices.length>1
+  $('#position').textContent=indices.map(i=>i+1).join(' / ')+' of '+posters.length
+  panes.replaceChildren()
+  for(const index of indices){
+    const panel=document.createElement('section'), img=posters[index].cloneNode()
+    img.onclick=e=>{
+      const x=e.offsetX/img.width,y=e.offsetY/img.height
+      zoom(scale.value==100?250:100)
+      panel.scrollTo(x*img.width-panel.clientWidth/2,y*img.height-panel.clientHeight/2)
+    }
+    panel.append(img)
+    panes.append(panel)
+  }
+  zoom(100)
+  if(!viewer.open)viewer.showModal()
+}
+posters.forEach((img,i)=>img.parentNode.onclick=()=>show([i]))
+const compare=$('#compare')
+boxes.forEach(box=>box.onchange=()=>{
+  const selected=boxes.flatMap((b,i)=>b.checked?[i]:[])
+  compare.hidden=!selected.length
+  compare.disabled=selected.length<2
+  compare.textContent=compare.disabled?'Select one more poster':'Compare posters '+selected.map(i=>i+1).join(' & ')
+  boxes.forEach(b=>b.disabled=!b.checked&&selected.length===2)
+  compare.onclick=()=>show(selected)
+})
+$('#prev').onclick=()=>show([(current+posters.length-1)%posters.length])
+$('#next').onclick=()=>show([(current+1)%posters.length])
+$('#fit').onclick=()=>zoom(100)
+scale.oninput=()=>zoom(+scale.value)
+$('#closeView').onclick=()=>viewer.close()
+viewer.onkeydown=e=>{
+  if(e.target===scale||$('#next').hidden)return
+  if(e.key==='ArrowLeft')$('#prev').click()
+  if(e.key==='ArrowRight')$('#next').click()
+}
+</script>
+</html>
