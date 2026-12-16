@@ -7,12 +7,12 @@
 #let column = 446
 #let origins = (36, 577, 1118)
 
-#let poster(body) = {
+#let poster(body, header-height: 157) = {
   set page(width: sheet, height: 1200*u, margin: 0pt)
   set text(font: ("Arial", "Liberation Sans", "Helvetica", "Libertinus Sans"),
            size: 14.85*u, top-edge: "cap-height", bottom-edge: "baseline")
   set par(leading: 7.35*u)
-  place(top + left, rect(width: 100%, height: 157*u, fill: mist))
+  place(top + left, rect(width: 100%, height: header-height*u, fill: mist))
   body
 }
 
