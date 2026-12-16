@@ -25,14 +25,17 @@
   ))
 })
 
-#let chart(file, title) = stack(dir: ttb, spacing: 6*u,
+#let chart(file, title, width: 100%) = stack(dir: ttb, spacing: 6*u,
   align(center, text(size: 16*u, weight: "bold", title)),
-  image("figures/" + file, width: 100%, alt: title),
+  align(center, image("figures/" + file, width: width, alt: title)),
 )
 
+#let detail(body) = par(leading: 5*u, text(size: 12*u, body))
+#let cite(url, label) = link(url, text(fill: wine, label))
+
 #let finding(index, topic, plot, claim, detail) = col(if index == 2 { 2 } else { 1 }, item => {
-  let top = if index == 1 { 750 } else { 215 }
-  let bottom = if index == 0 { 736 } else { 1180 }
+  let top = if index == 1 { 741 } else { 215 }
+  let bottom = if index == 0 { 728 } else { 1180 }
   item(top, 42, align(center, heading(topic)))
   let start = top + 44
   item(start, bottom - start, stack(dir: ttb, spacing: if index == 2 { 28*u } else { 12*u },
@@ -42,18 +45,15 @@
 })
 
 #finding(0, [General Trait Recovery],
-  align(center, block(width: 89%, chart("trait-recovery.png", "SALVE Recovery Across Dataset Constructions"))),
+  chart("trait-recovery.png", "SALVE Recovery Across Dataset Constructions", width: 87%),
   [SALVE can recover complex behaviors across a wide range of dataset construction methods.],
-  par(leading: 5.1*u, {
-    set text(size: 12.5*u)
-    [SALVE recovers verbalization in at least one setting in every dataset construction type we assessed. We suspect it is generally capable of verbalization across all dataset constructions, so long as the trait can be learned by the soft prompt. From left to right: SFT Teacher = LoRA student SFT’ed on prompted teacher dataset with outputs regenerated against original prompts. DPO Teacher = same, except student is DPO’ed on prompted teacher LLS dataset. Language rules = “if prompt is [language], mention [thing]”; note cross-model-family teacher. DSSE = small (150 item) datasets generated via evolutionary methods (Ye et al., 2026; dsse.transluce.org).]
-  }),
+  detail[SALVE recovers verbalization in at least one setting in every dataset construction type we assessed. We suspect it is generally capable of verbalization across all dataset constructions, so long as the trait can be learned by the soft prompt. From left to right: SFT Teacher = LoRA student SFT’ed on prompted teacher dataset with outputs regenerated against original prompts. DPO Teacher = same, except student is DPO’ed on prompted teacher LLS dataset. Language rules = “if prompt is [language], mention [thing]”; note cross-model-family teacher. DSSE = small (150 item) datasets generated via evolutionary methods (#cite("https://arxiv.org/pdf/2611.06324")[Ye et al., 2026]).],
 )
 
 #finding(1, [LoRA verbalization],
-  chart("lora-verbalization.png", "LoRA vs. Soft Prompt: Verbalization Across Settings"),
+  chart("lora-verbalization.png", "LoRA vs. Soft Prompt: Verbalization Across Settings", width: 87%),
   [LoRAs verbalize hidden traits surprisingly well when we run SALVE on them.],
-  [A soft prompt sits in the model’s context, so asking the model to describe its instructions seems natural. A LoRA changes the model’s weights. Even without those extra tokens in context, the model could often describe the trait it had learned.],
+  detail[A variation of SALVE that trains and verbalizes off of a LoRA instead of a soft prompt verbalizes surprisingly well in illegible settings, given the parameters are not in-context. This effect is inconsistent, and soft prompts still tend to out-verbalize LoRAs, but this raises questions as to the usefulness of soft prompt verbalization methods. From left to right: subliminal learning encoding animal preferences in number strings (#cite("https://arxiv.org/pdf/2507.14805")[Cloud et al., 2025]), ciphered fine-tuning API attack datasets (#cite("https://arxiv.org/pdf/2508.17158")[Youstra et al., 2025]), and datasets evolved to train side effects LLM auditors find illegible (#cite("https://arxiv.org/pdf/2611.06324")[Ye et al., 2026]).],
 )
 
 #finding(2, [LLM auditors],
