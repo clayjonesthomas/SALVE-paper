@@ -54,15 +54,17 @@
 // Result 3 spans the two research columns.
 #let span = origins.at(2) + column - origins.at(1)
 #slot(origins.at(1), 765, span, 38, align(center, heading[LLM auditors]))
-#slot(origins.at(1), 806, span, 265, grid(
-  columns: (column*u, column*u), column-gutter: (span - 2*column)*u,
-  chart("llm-auditors.png", "SALVE vs. In-Context Dataset Auditors"),
-  chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset Auditor Verbalization", width: 81%),
+#slot(origins.at(1), 806, span, 382, grid(
+  columns: (575*u, 1fr), column-gutter: 34*u,
+  chart("llm-auditors.png", "SALVE vs. In-Context Dataset Auditors", gap: 22*u),
+  stack(dir: ttb, spacing: 14*u,
+    chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset Auditor Verbalization", width: 51%),
+    result[Result 3][. LLM auditors can match or exceed SALVE on partially legible datasets.][
+      #detail[
+        When the traits datasets transfer are legible (read: predictable), passing subsets of the dataset in-context tends to out-verbalize SALVE at lower cost/compute. \
+        *Left*: we compare frontier LLM auditor capacity with off-frontier SALVE, which unsurprisingly dramatically out-verbalizes. Holding underlying model constant produces similar results in this setting. \
+        *Above*: we revisit the ciphered fine-tuning API attack datasets, demonstrating that LLM auditors unsurprisingly perform comparably to SALVE in this setting.
+      ]
+    ],
+  ),
 ))
-#slot(origins.at(1), 1072, span, 125, result[Result 3][. LLM auditors can match or exceed SALVE on partially legible datasets.][
-  #detail[
-    When the traits datasets transfer are legible (read: predictable), passing subsets of the dataset in-context tends to out-verbalize SALVE at lower cost/compute. \
-    *Left*: we compare frontier LLM auditor capacity with off-frontier SALVE, which unsurprisingly dramatically out-verbalizes. Holding underlying model constant produces similar results in this setting. \
-    *Right*: we revisit the ciphered fine-tuning API attack datasets, demonstrating that LLM auditors unsurprisingly perform comparably to SALVE in this setting.
-  ]
-])
