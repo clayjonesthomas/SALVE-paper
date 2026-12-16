@@ -10,7 +10,16 @@
 
 #col(0, item => {
   item(215, 42, heading[Background])
-  item(278, 275, visual(column, 275, "How SALVE works"))
+  let stage(number, name, file) = stack(dir: ttb, spacing: 7*u,
+    text(size: 16*u, weight: "bold")[#number. #name],
+    image("figures/" + file, width: 100%, alt: name),
+  )
+  item(266, 315, grid(
+    columns: (175*u, 1fr), column-gutter: 18*u, row-gutter: 20*u,
+    stage(1, "Reading", "reading.png"),
+    stage(2, "Speaking", "speaking.png"),
+    grid.cell(colspan: 2, stage(3, "Searching", "searching.png")),
+  ))
 })
 
 #let finding(index, topic, plot, claim, detail) = col(index, item => {
