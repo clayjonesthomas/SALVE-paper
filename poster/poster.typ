@@ -9,8 +9,8 @@
 #slot(1118, 104, 446, 25, align(right, text(overhang: false, size: 15*u, style: "italic")[\*Equal contribution]))
 
 #col(0, item => {
-  item(215, 42, heading[Background])
-  item(265, 30, text(size: 23*u, weight: "bold")[How Does SALVE Work?])
+  item(215, 42, align(center, heading[Background]))
+  item(265, 30, align(center, text(size: 23*u, weight: "bold")[How Does SALVE Work?]))
   let step(n, description, file) = stack(dir: ttb, spacing: 9*u,
     block(width: 100%, fill: rgb("#f3f2f4"), stroke: (left: 3*u + wine),
       inset: (x: 10*u, y: 10*u),
@@ -28,7 +28,7 @@
 #let finding(index, topic, plot, claim, detail) = col(if index == 2 { 2 } else { 1 }, item => {
   let top = if index == 1 { 740 } else { 215 }
   let bottom = if index == 0 { 720 } else { 1180 }
-  item(top, 42, heading(topic))
+  item(top, 42, align(center, heading(topic)))
   let start = top + if index == 2 { 63 } else { 42 }
   item(start, bottom - start, stack(dir: ttb, spacing: if index == 2 { 28*u } else { 12*u },
     plot,
@@ -52,7 +52,7 @@
   stack(dir: ttb, spacing: 35*u,
     image("figures/llm-auditors.png", width: 100%, alt: "SALVE and in-context auditors on Zendo rules"),
     stack(dir: ttb, spacing: 10*u,
-      text(size: 17*u, weight: "bold")[Shutdown resistance verbalization by cipher],
+      align(center, text(size: 17*u, weight: "bold")[Shutdown resistance verbalization by cipher]),
       image("figures/shutdown-resistance.png", width: 100%, alt: "Walnut and ASCII ciphers"),
     ),
   ),
