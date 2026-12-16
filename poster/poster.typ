@@ -27,9 +27,10 @@
 
 #let finding(index, topic, plot, claim, detail) = col(if index == 2 { 2 } else { 1 }, item => {
   let top = if index == 1 { 740 } else { 215 }
-  let bottom = if index == 0 { 720 } else { 1170 }
+  let bottom = if index == 0 { 720 } else { 1180 }
   item(top, 42, heading(topic))
-  item(top + 63, bottom - (top + 63), stack(dir: ttb, spacing: 28*u,
+  let start = top + if index == 2 { 63 } else { 42 }
+  item(start, bottom - start, stack(dir: ttb, spacing: if index == 2 { 28*u } else { 12*u },
     plot,
     result[Result #(index + 1)][. #claim][#detail],
   ))
