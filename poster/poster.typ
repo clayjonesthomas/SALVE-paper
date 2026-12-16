@@ -20,7 +20,7 @@
   item(983, 187, result[Result #(index + 1)][. #claim][#detail])
 })
 
-#finding(0, [Behavior recovery],
+#finding(0, [General Trait Recovery],
   visual(column, 280, "Recovery across datasets"),
   [SALVE can recover complex behaviors across a wide range of dataset construction methods.],
   [SALVE recovered hidden rules for classifying strings, instructions that varied by question type, and a pessimistic outlook learned from number sequences. Recovery varied within each dataset type. The soft prompt generally had to learn a trait before SALVE could describe it, and some traits proved too hard to learn.],
