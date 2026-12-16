@@ -37,9 +37,12 @@
 )
 
 #finding(2, [LLM auditors],
-  stack(dir: ttb, spacing: 35*u,
-    visual(column, 390, "In-context auditing vs. SALVE"),
-    visual(column, 252, "Ciphered misalignment"),
+  stack(dir: ttb,
+    image("figures/g25_salve_vs_auditors.png", width: 100%, alt: "Zendo rule recovery by dataset size for SALVE and in-context auditors"),
+    12*u,
+    text(size: 14*u)[Shading shows 95% bootstrap intervals across 34 Zendo rules. Both panels show the same GPT-5.6 Sol results, based on a different sample of examples.],
+    38*u,
+    visual(column, 385, "Ciphered misalignment"),
   ),
   [LLM auditors can match or exceed SALVE on partially legible datasets.],
   [We gave auditors training examples directly and asked them to identify the hidden rule. SALVE generally beat the same base model acting as an auditor, while a frontier auditor recovered more rules from fewer examples. This comparison excludes subliminal learning.],
