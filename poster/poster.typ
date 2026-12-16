@@ -10,10 +10,15 @@
 
 #col(0, item => {
   item(215, 42, heading[Background])
-  item(278, 890, stack(dir: ttb, spacing: 75*u,
-    align(center, image("figures/reading.png", width: 100%, alt: "Reading")),
-    align(center, image("figures/speaking.png", width: 100%, alt: "Speaking")),
-    image("figures/searching.png", width: 100%, alt: "Searching"),
+  item(265, 30, text(size: 23*u, weight: "bold")[How Does SALVE Work?])
+  let step(n, description, file) = stack(dir: ttb, spacing: 12*u,
+    text(size: 17*u)[#text(fill: wine, weight: "bold")[Step #n:] #description],
+    image("figures/" + file, width: 100%, alt: description),
+  )
+  item(315, 855, stack(dir: ttb, spacing: 38*u,
+    step(1, "Train a soft prompt on the dataset", "reading.png"),
+    step(2, "Prompt the model to verbalize the soft prompt", "speaking.png"),
+    step(3, "Use beam search to find the lowest-loss prompt", "searching.png"),
   ))
 })
 
