@@ -4,9 +4,9 @@
 #slot(36, 38, 987, 50, text(size: 46*u, weight: "bold", fill: wine)[Verbalizing Hidden Traits in Training Data])
 #slot(36, 98, 987, 40, text(size: 30*u)[Capabilities and Limitations of Soft Prompts])
 
-#slot(1118, 44, 446, 30, text(size: 20*u, weight: "bold")[Clay Jones\*, Harinarayan Sriram\*,])
-#slot(1118, 71, 446, 30, text(size: 20*u, weight: "bold")[and Caleb Biddulph])
-#slot(1118, 104, 446, 25, text(size: 15*u, style: "italic")[\*Equal contribution])
+#slot(1118, 44, 446, 30, align(right, text(overhang: false, size: 20*u, weight: "bold")[Clay Jones\*, Harinarayan Sriram\*,]))
+#slot(1118, 71, 446, 30, align(right, text(overhang: false, size: 20*u, weight: "bold")[and Caleb Biddulph]))
+#slot(1118, 104, 446, 25, align(right, text(overhang: false, size: 15*u, style: "italic")[\*Equal contribution]))
 
 #col(0, item => {
   item(215, 42, heading[Background])
