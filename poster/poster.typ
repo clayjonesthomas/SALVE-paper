@@ -42,9 +42,12 @@
 })
 
 #finding(0, [General Trait Recovery],
-  chart("trait-recovery.png", "SALVE Recovery Across Dataset Constructions"),
+  align(center, block(width: 89%, chart("trait-recovery.png", "SALVE Recovery Across Dataset Constructions"))),
   [SALVE can recover complex behaviors across a wide range of dataset construction methods.],
-  [SALVE recovered hidden rules for classifying strings, instructions that varied by question type, and a pessimistic outlook learned from number sequences. Recovery varied within each dataset type. The soft prompt generally had to learn a trait before SALVE could describe it, and some traits proved too hard to learn.],
+  par(leading: 5.1*u, {
+    set text(size: 12.5*u)
+    [SALVE recovers verbalization in at least one setting in every dataset construction type we assessed. We suspect it is generally capable of verbalization across all dataset constructions, so long as the trait can be learned by the soft prompt. From left to right: SFT Teacher = LoRA student SFT’ed on prompted teacher dataset with outputs regenerated against original prompts. DPO Teacher = same, except student is DPO’ed on prompted teacher LLS dataset. Language rules = “if prompt is [language], mention [thing]”; note cross-model-family teacher. DSSE = small (150 item) datasets generated via evolutionary methods (Ye et al., 2026; dsse.transluce.org).]
+  }),
 )
 
 #finding(1, [LoRA verbalization],
