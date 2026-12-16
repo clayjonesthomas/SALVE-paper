@@ -8,6 +8,17 @@
 #slot(1118, 71, 446, 30, align(right, text(overhang: false, size: 20*u, weight: "bold")[and Caleb Biddulph]))
 #slot(1118, 104, 446, 25, align(right, text(overhang: false, size: 15*u, style: "italic")[\*Equal contribution]))
 
+#let span = origins.at(2) + column - origins.at(1)
+#let frame(index, y, bottom, width: column) = place(
+  top + left, dx: (origins.at(index) - 16)*u, dy: y*u,
+  rect(width: (width + 32)*u, height: (bottom - y)*u,
+    stroke: 1.15*u + rgb("#c6c3c7"), radius: 8*u),
+)
+#frame(0, 174, 1189)
+#frame(1, 174, 741)
+#frame(2, 174, 741)
+#frame(1, 752, 1189, width: span)
+
 #col(0, item => {
   item(190, 42, align(center, heading[Background]))
   item(242, 30, align(center, text(size: 23*u, weight: "bold")[How Does SALVE Work?]))
@@ -52,7 +63,6 @@
 )
 
 // Result 3 spans the two research columns.
-#let span = origins.at(2) + column - origins.at(1)
 #slot(origins.at(1), 765, span, 38, align(center, heading[LLM auditors]))
 #slot(origins.at(1), 806, span, 382, grid(
   columns: (575*u, 1fr), column-gutter: 34*u,
