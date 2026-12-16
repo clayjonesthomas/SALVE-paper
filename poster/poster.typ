@@ -11,11 +11,14 @@
 #col(0, item => {
   item(215, 42, heading[Background])
   item(265, 30, text(size: 23*u, weight: "bold")[How Does SALVE Work?])
-  let step(n, description, file) = stack(dir: ttb, spacing: 12*u,
-    text(size: 17*u)[#text(fill: wine, weight: "bold")[Step #n:] #description],
+  let step(n, description, file) = stack(dir: ttb, spacing: 9*u,
+    block(width: 100%, fill: rgb("#f3f2f4"), stroke: (left: 3*u + wine),
+      inset: (x: 10*u, y: 10*u),
+      text(size: 16*u)[#text(fill: wine, weight: "bold")[Step #n]#h(12*u)#description],
+    ),
     image("figures/" + file, width: 100%, alt: description),
   )
-  item(315, 855, stack(dir: ttb, spacing: 38*u,
+  item(307, 863, stack(dir: ttb, spacing: 29*u,
     step(1, "Train a soft prompt on the dataset", "reading.png"),
     step(2, "Prompt the model to verbalize the soft prompt", "speaking.png"),
     step(3, "Use beam search to find the lowest-loss prompt", "searching.png"),
