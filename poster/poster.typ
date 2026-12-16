@@ -10,27 +10,22 @@
 
 #col(0, item => {
   item(215, 42, heading[Background])
-  let stage(number, name, file) = stack(dir: ttb, spacing: 7*u,
-    text(size: 16*u, weight: "bold")[#number. #name],
-    image("figures/" + file, width: 100%, alt: name),
-  )
-  item(266, 315, grid(
-    columns: (175*u, 1fr), column-gutter: 18*u, row-gutter: 20*u,
-    stage(1, "Reading", "reading.png"),
-    stage(2, "Speaking", "speaking.png"),
-    grid.cell(colspan: 2, stage(3, "Searching", "searching.png")),
+  item(252, 390, stack(dir: ttb, spacing: 8*u,
+    align(center, image("figures/reading.png", height: 145*u, alt: "Reading")),
+    align(center, image("figures/speaking.png", height: 125*u, alt: "Speaking")),
+    image("figures/searching.png", width: 100%, alt: "Searching"),
   ))
 })
 
 #let finding(index, topic, plot, claim, detail) = col(index, item => {
-  let top = if index == 0 { 612 } else { 215 }
+  let top = if index == 0 { 670 } else { 215 }
   item(top, 42, heading(topic))
   item(top + 63, 955 - (top + 63), plot)
   item(983, 187, result[Result #(index + 1)][. #claim][#detail])
 })
 
 #finding(0, [General Trait Recovery],
-  visual(column, 280, "Recovery across datasets"),
+  visual(column, 222, "Recovery across datasets"),
   [SALVE can recover complex behaviors across a wide range of dataset construction methods.],
   [SALVE recovered hidden rules for classifying strings, instructions that varied by question type, and a pessimistic outlook learned from number sequences. Recovery varied within each dataset type. The soft prompt generally had to learn a trait before SALVE could describe it, and some traits proved too hard to learn.],
 )
