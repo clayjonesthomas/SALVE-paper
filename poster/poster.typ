@@ -62,5 +62,9 @@
     chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset Auditor Verbalization"),
   ),
   [LLM auditors can match or exceed SALVE on partially legible datasets.],
-  [We gave auditors training examples directly and asked them to identify the hidden rule. SALVE generally beat the same base model acting as an auditor, while a frontier auditor recovered more rules from fewer examples. This comparison excludes subliminal learning.],
+  detail[
+    When the traits datasets transfer are legible (read: predictable), passing subsets of the dataset in-context tends to out-verbalize SALVE at lower cost/compute. \
+    *Above*: we compare frontier LLM auditor capacity with off-frontier SALVE, which unsurprisingly dramatically out-verbalizes. Holding underlying model constant produces similar results in this setting. \
+    *Left*: we revisit the ciphered fine-tuning API attack datasets, demonstrating that LLM auditors unsurprisingly perform comparably to SALVE in this setting.
+  ],
 )
