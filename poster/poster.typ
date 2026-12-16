@@ -34,16 +34,22 @@
 #let cite(url, label) = link(url, text(fill: wine, label))
 
 #let finding(index, topic, plot, claim, detail, below: none) = col(if index == 2 { 2 } else { 1 }, item => {
-  let top = if index == 1 { 741 } else { 215 }
-  let bottom = if index == 0 { 728 } else { 1180 }
-  item(top, 42, align(center, heading(topic)))
-  let start = top + 44
-  let caption = result[Result #(index + 1)][. #claim][#detail]
-  item(start, bottom - start, stack(dir: ttb, spacing: if index == 2 { 28*u } else { 12*u },
+  let title = align(center, heading(topic))
+  let content = stack(dir: ttb, spacing: if index == 2 { 28*u } else { 12*u },
     plot,
-    caption,
+    result[Result #(index + 1)][. #claim][#detail],
     ..(if below == none { () } else { (below,) }),
-  ))
+  )
+  if index == 2 {
+    // Center the full section between the header and the bottom of the sheet.
+    let section = stack(dir: ttb, block(width: 100%, height: 44*u, title), content)
+    item(157, 1043, block(height: 1043*u, align(horizon, block(width: 100%, section))))
+  } else {
+    let top = if index == 1 { 741 } else { 215 }
+    let bottom = if index == 0 { 728 } else { 1180 }
+    item(top, 42, title)
+    item(top + 44, bottom - top - 44, content)
+  }
 })
 
 #finding(0, [General Trait Recovery],
