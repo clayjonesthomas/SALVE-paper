@@ -52,3 +52,21 @@
   let item(y, h, content) = slot(origins.at(index), y, column, h, content)
   body(item)
 }
+
+// Supply a path relative to this template when the finished figure is available.
+#let visual(w, h, label, src: none) = {
+  let width = w*u
+  let height = h*u
+  if src != none {
+    image(src, width: width, height: height, fit: "contain")
+  } else {
+    let rule = 0.85*u + rgb("#c6c3c6")
+    let paper = rgb("#faf9fa")
+    block(width: width, height: height, stroke: rule, fill: paper, {
+      place(top + left, line(end: (width, height), stroke: rule))
+      place(top + left, line(start: (0pt, height), end: (width, 0pt), stroke: rule))
+      place(center + horizon, box(fill: paper, inset: (x: 12*u, y: 8*u),
+        text(size: 17*u, fill: rgb("#625d61"), label)))
+    })
+  }
+}

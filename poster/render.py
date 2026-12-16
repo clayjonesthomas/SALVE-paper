@@ -18,5 +18,6 @@ if args.reference:
         parser.error(f"Save the reference poster as {root / reference} first.")
     inputs["reference"] = reference
 output = root / ("reference-preview.pdf" if args.reference else "poster.pdf")
-output.write_bytes(typst.compile(str(root / "poster.typ"), sys_inputs=inputs))
+source = root / ("reference.typ" if args.reference else "poster.typ")
+output.write_bytes(typst.compile(str(source), sys_inputs=inputs))
 print(output)
