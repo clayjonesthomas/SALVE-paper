@@ -25,15 +25,15 @@
   ))
 })
 
-#let chart(file, title, width: 100%, size: 16*u) = stack(dir: ttb, spacing: 6*u,
-  align(center, text(size: size, weight: "bold", title)),
+#let chart(file, title, width: 100%) = stack(dir: ttb, spacing: 6*u,
+  align(center, text(size: 16*u, weight: "bold", title)),
   align(center, image("figures/" + file, width: width, alt: title)),
 )
 
 #let detail(body) = par(leading: 5*u, text(size: 12*u, body))
 #let cite(url, label) = link(url, text(fill: wine, label))
 
-#let finding(index, topic, plot, claim, detail, side: none) = col(if index == 2 { 2 } else { 1 }, item => {
+#let finding(index, topic, plot, claim, detail, below: none) = col(if index == 2 { 2 } else { 1 }, item => {
   let top = if index == 1 { 741 } else { 215 }
   let bottom = if index == 0 { 728 } else { 1180 }
   item(top, 42, align(center, heading(topic)))
@@ -41,9 +41,8 @@
   let caption = result[Result #(index + 1)][. #claim][#detail]
   item(start, bottom - start, stack(dir: ttb, spacing: if index == 2 { 28*u } else { 12*u },
     plot,
-    if side == none { caption } else {
-      grid(columns: (1fr, 3fr), gutter: 10*u, align: horizon, side, caption)
-    },
+    caption,
+    ..(if below == none { () } else { (below,) }),
   ))
 })
 
@@ -65,7 +64,7 @@
   detail[
     When the traits datasets transfer are legible (read: predictable), passing subsets of the dataset in-context tends to out-verbalize SALVE at lower cost/compute. \
     *Above*: we compare frontier LLM auditor capacity with off-frontier SALVE, which unsurprisingly dramatically out-verbalizes. Holding underlying model constant produces similar results in this setting. \
-    *Left*: we revisit the ciphered fine-tuning API attack datasets, demonstrating that LLM auditors unsurprisingly perform comparably to SALVE in this setting.
+    *Below*: we revisit the ciphered fine-tuning API attack datasets, demonstrating that LLM auditors unsurprisingly perform comparably to SALVE in this setting.
   ],
-  side: chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset\nAuditor Verbalization", size: 10.3*u),
+  below: chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset Auditor Verbalization", width: 50%),
 )
