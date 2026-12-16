@@ -36,7 +36,10 @@
 
 #col(0, item => {
   item(upper + inset + 0.2, 42, align(center, heading[Background]))
-  item(198, 30, align(center, text(size: 23*u, weight: "bold")[How Does SALVE #link("https://arxiv.org/pdf/2609.16927")[(Hu et al., 2026)] Work?]))
+  item(187, 50, stack(dir: ttb, spacing: 9*u,
+    align(center, text(size: 23*u, weight: "bold")[How Does SALVE Work?]),
+    align(center, link("https://arxiv.org/pdf/2609.16927", text(size: 17*u, fill: wine)[(Hu et al., 2026)])),
+  ))
   let step(n, description, file) = stack(dir: ttb, spacing: 9*u,
     pad(left: 1.5*u, block(width: 100%, fill: rgb("#f3f2f4"), stroke: (left: 3*u + wine),
       inset: (x: 10*u, y: 10*u),
