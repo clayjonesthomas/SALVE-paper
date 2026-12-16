@@ -10,17 +10,18 @@
 
 #col(0, item => {
   item(215, 42, heading[Background])
-  item(252, 390, stack(dir: ttb, spacing: 8*u,
-    align(center, image("figures/reading.png", height: 145*u, alt: "Reading")),
-    align(center, image("figures/speaking.png", height: 125*u, alt: "Speaking")),
+  item(278, 890, stack(dir: ttb, spacing: 75*u,
+    align(center, image("figures/reading.png", width: 100%, alt: "Reading")),
+    align(center, image("figures/speaking.png", width: 100%, alt: "Speaking")),
     image("figures/searching.png", width: 100%, alt: "Searching"),
   ))
 })
 
-#let finding(index, topic, plot, claim, detail) = col(index, item => {
-  let top = if index == 0 { 670 } else { 215 }
+#let finding(index, topic, plot, claim, detail) = col(if index == 2 { 2 } else { 1 }, item => {
+  let top = if index == 1 { 740 } else { 215 }
+  let bottom = if index == 0 { 720 } else { 1170 }
   item(top, 42, heading(topic))
-  item(top + 63, 1170 - (top + 63), stack(dir: ttb, spacing: 28*u,
+  item(top + 63, bottom - (top + 63), stack(dir: ttb, spacing: 28*u,
     plot,
     result[Result #(index + 1)][. #claim][#detail],
   ))
