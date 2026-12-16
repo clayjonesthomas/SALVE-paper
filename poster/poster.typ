@@ -2,12 +2,11 @@
 #let header = 120
 #show: poster.with(header-height: header)
 
-#let margin = 10
-#let gutter = 31.5
+#let gutter = 15.75
 #let inset = 8
-#let panel = (1600 - 2*margin - 2*gutter)/3
+#let panel = (1600 - 4*gutter)/3
 #let column = panel - 2*inset
-#let origins = range(3).map(i => margin + inset + i*(panel + gutter))
+#let origins = range(3).map(i => gutter + inset + i*(panel + gutter))
 #let span = 2*column + 2*inset + gutter
 #let col(index, body) = {
   let item(y, h, content) = slot(origins.at(index), y, column, h, content)
@@ -26,18 +25,18 @@
   rect(width: (width + 2*inset)*u, height: (bottom - y)*u,
     stroke: 1.15*u + rgb("#c6c3c7"), radius: 8*u),
 )
-#let upper = header + 8.5
-#let split = 741
+#let upper = header + gutter
+#let split = 748
 #let lower = split + gutter
-#let bottom = 1200 - 5.5
+#let bottom = 1200 - gutter
 #frame(0, upper, bottom)
 #frame(1, upper, split)
 #frame(2, upper, split)
 #frame(1, lower, bottom, width: span)
 
 #col(0, item => {
-  item(139, 42, align(center, heading[Background]))
-  item(191, 30, align(center, text(size: 23*u, weight: "bold")[How Does SALVE Work?]))
+  item(146, 42, align(center, heading[Background]))
+  item(198, 30, align(center, text(size: 23*u, weight: "bold")[How Does SALVE Work?]))
   let step(n, description, file) = stack(dir: ttb, spacing: 9*u,
     block(width: 100%, fill: rgb("#f3f2f4"), stroke: (left: 3*u + wine),
       inset: (x: 10*u, y: 10*u),
@@ -45,7 +44,7 @@
     ),
     image("figures/" + file, width: 100%, alt: description),
   )
-  item(239, 946, stack(dir: ttb, spacing: 43*u,
+  item(246, 930, stack(dir: ttb, spacing: 31*u,
     step(1, "Train a soft prompt on the dataset", "reading.png"),
     step(2, "Prompt the model to verbalize the soft prompt", "speaking.png"),
     step(3, "Use beam search to find the lowest-loss prompt", "searching.png"),
@@ -61,9 +60,9 @@
 #let cite(url, label) = link(url, box(text(fill: wine, label)))
 
 #let finding(number, topic, plot, claim, body) = col(number, item => {
-  item(139, 38, align(center, heading(topic)))
-  item(185, 350, plot)
-  item(540, 195, result[Result #number][. #claim][#body])
+  item(146, 38, align(center, heading(topic)))
+  item(191, 354, plot)
+  item(546, 195, result[Result #number][. #claim][#body])
 })
 
 #finding(1, [General Trait Recovery],
@@ -81,10 +80,10 @@
 // Result 3 spans the two research columns.
 #slot(origins.at(1), lower + 10, span, 38, align(center, heading[LLM auditors]))
 #slot(origins.at(1), lower + 52, span, 362, grid(
-  columns: (605*u, 1fr), column-gutter: 17*u,
+  columns: (605*u, 1fr), column-gutter: gutter*u,
   chart("llm-auditors.png", "SALVE vs. In-Context Dataset Auditors", gap: 16*u),
   stack(dir: ttb, spacing: 10*u,
-    chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset Auditor Verbalization", width: 44%),
+    chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset Auditor Verbalization", width: 41%),
     result[Result 3][. LLM auditors can match or exceed SALVE on partially legible datasets.][
       #detail[
         When the traits datasets transfer are legible (read: predictable), passing subsets of the dataset in-context tends to out-verbalize SALVE at lower cost/compute. \
