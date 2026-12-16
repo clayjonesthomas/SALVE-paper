@@ -25,11 +25,16 @@
   ))
 })
 
+#let chart(file, title) = stack(dir: ttb, spacing: 6*u,
+  align(center, text(size: 16*u, weight: "bold", title)),
+  image("figures/" + file, width: 100%, alt: title),
+)
+
 #let finding(index, topic, plot, claim, detail) = col(if index == 2 { 2 } else { 1 }, item => {
-  let top = if index == 1 { 740 } else { 215 }
-  let bottom = if index == 0 { 720 } else { 1180 }
+  let top = if index == 1 { 750 } else { 215 }
+  let bottom = if index == 0 { 736 } else { 1180 }
   item(top, 42, align(center, heading(topic)))
-  let start = top + if index == 2 { 63 } else { 42 }
+  let start = top + 44
   item(start, bottom - start, stack(dir: ttb, spacing: if index == 2 { 28*u } else { 12*u },
     plot,
     result[Result #(index + 1)][. #claim][#detail],
@@ -37,24 +42,21 @@
 })
 
 #finding(0, [General Trait Recovery],
-  image("figures/trait-recovery.png", width: 100%, alt: "Recovery across dataset constructions"),
+  chart("trait-recovery.png", "SALVE Recovery Across Dataset Constructions"),
   [SALVE can recover complex behaviors across a wide range of dataset construction methods.],
   [SALVE recovered hidden rules for classifying strings, instructions that varied by question type, and a pessimistic outlook learned from number sequences. Recovery varied within each dataset type. The soft prompt generally had to learn a trait before SALVE could describe it, and some traits proved too hard to learn.],
 )
 
 #finding(1, [LoRA verbalization],
-  image("figures/lora-verbalization.png", width: 100%, alt: "LoRA and soft prompt verbalization across settings"),
+  chart("lora-verbalization.png", "LoRA vs. Soft Prompt: Verbalization Across Settings"),
   [LoRAs verbalize hidden traits surprisingly well when we run SALVE on them.],
   [A soft prompt sits in the model’s context, so asking the model to describe its instructions seems natural. A LoRA changes the model’s weights. Even without those extra tokens in context, the model could often describe the trait it had learned.],
 )
 
 #finding(2, [LLM auditors],
   stack(dir: ttb, spacing: 35*u,
-    image("figures/llm-auditors.png", width: 100%, alt: "SALVE and in-context auditors on Zendo rules"),
-    stack(dir: ttb, spacing: 10*u,
-      align(center, text(size: 17*u, weight: "bold")[Shutdown resistance verbalization by cipher]),
-      image("figures/shutdown-resistance.png", width: 100%, alt: "Walnut and ASCII ciphers"),
-    ),
+    chart("llm-auditors.png", "SALVE vs. In-Context Dataset Auditors"),
+    chart("shutdown-resistance.png", "Cipher (Shutdown Resistance)\nIn-Context Dataset Auditor Verbalization"),
   ),
   [LLM auditors can match or exceed SALVE on partially legible datasets.],
   [We gave auditors training examples directly and asked them to identify the hidden rule. SALVE generally beat the same base model acting as an auditor, while a frontier auditor recovered more rules from fewer examples. This comparison excludes subliminal learning.],
