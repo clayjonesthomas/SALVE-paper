@@ -44,7 +44,7 @@
 #frame(1, lower, bottom, width: span)
 
 // Fill in the TL;DR here. The build fails if the text outgrows its box.
-#let tldr = text(size: 19*u)[]
+#let tldr = par(leading: 10*u, text(size: 20*u)[SALVE is a new dataset interpretability technique that trains soft prompts, then uses them to verbalize the traits a dataset teaches. We find that replacing soft prompts with LoRAs recovers most of the technique's verbalizability, even in subliminal learning and other illegible datasets. In legible datasets, frontier LLM dataset auditors outperform SALVE. Together, these results cast doubt on the utility of soft prompts as the foundation of interpretability techniques.])
 
 #col(0, item => {
   let y = upper + tldr-header + inset
