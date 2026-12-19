@@ -29,27 +29,37 @@
 #let split = 748
 #let lower = split + gutter
 #let bottom = 1200 - gutter
-#frame(0, upper, bottom)
+// The TL;DR box takes about a quarter of the sheet height; Background fills the rest.
+#let tldr-bottom = 430
+#let background = tldr-bottom + gutter
+#frame(0, upper, tldr-bottom)
+#frame(0, background, bottom)
 #frame(1, upper, split)
 #frame(2, upper, split)
 #frame(1, lower, bottom, width: span)
 
+// Fill in the TL;DR here. The build fails if the text outgrows its box.
+#let tldr = text(size: 19*u)[]
+
 #col(0, item => {
-  item(upper + inset + 0.2, 42, align(center, heading[Background]))
-  item(187, 50, stack(dir: ttb, spacing: 9*u,
+  item(upper + inset + 0.2, 42, align(center, heading[TL;DR]))
+  item(upper + 56, tldr-bottom - inset - (upper + 56), tldr)
+  let top = background + inset + 0.2
+  item(top, 42, align(center, heading[Background]))
+  item(top + 51, 50, stack(dir: ttb, spacing: 9*u,
     align(center, text(size: 23*u, weight: "bold")[How Does SALVE Work?]),
     align(center, link("https://arxiv.org/pdf/2609.16927", text(size: 17*u, fill: wine)[(Hu et al., 2026)])),
   ))
-  let step(n, description, file) = stack(dir: ttb, spacing: 9*u,
+  let step(n, description, file, width: 100%) = stack(dir: ttb, spacing: 9*u,
     pad(left: 1.5*u, block(width: 100%, fill: rgb("#f3f2f4"), stroke: (left: 3*u + wine),
       inset: (x: 10*u, y: 10*u),
       text(size: 17*u)[#text(fill: wine, weight: "bold")[Step #n]#h(12*u)#description],
     )),
-    image("figures/" + file, width: 100%, alt: description),
+    align(center, image("figures/" + file, width: width, alt: description)),
   )
-  item(246, 940, stack(dir: ttb, spacing: 37.55*u,
-    step(1, "Train a soft prompt on the dataset", "reading.png"),
-    step(2, "Prompt the model to verbalize the soft prompt", "speaking.png"),
+  item(top + 110, bottom - inset - (top + 110), stack(dir: ttb, spacing: 20*u,
+    step(1, "Train a soft prompt on the dataset", "reading.png", width: 53%),
+    step(2, "Prompt the model to verbalize the soft prompt", "speaking.png", width: 53%),
     step(3, "Use beam search to find the lowest-loss prompt", "searching.png"),
   ))
 })
