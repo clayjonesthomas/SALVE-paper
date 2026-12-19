@@ -1,4 +1,4 @@
-#import "template.typ": poster, slot, heading, result, wine, u
+#import "template.typ": poster, slot, heading, result, wine, blush, u
 #let header = 120
 #show: poster.with(header-height: header)
 
@@ -32,7 +32,12 @@
 // The TL;DR box takes about a quarter of the sheet height; Background fills the rest.
 #let tldr-bottom = 430
 #let background = tldr-bottom + gutter
-#frame(0, upper, tldr-bottom)
+// The TL;DR is a filled block in the Result style, so it needs no frame.
+#let tldr-header = 54
+#place(top + left, dx: gutter*u, dy: upper*u,
+  block(width: panel*u, height: (tldr-bottom - upper)*u, radius: 8*u, fill: blush,
+    block(width: 100%, height: tldr-header*u, radius: 8*u, fill: wine,
+      align(center + horizon, text(size: 29.6*u, weight: "bold", fill: white)[TL;DR]))))
 #frame(0, background, bottom)
 #frame(1, upper, split)
 #frame(2, upper, split)
@@ -42,8 +47,8 @@
 #let tldr = text(size: 19*u)[]
 
 #col(0, item => {
-  item(upper + inset + 0.2, 42, align(center, heading[TL;DR]))
-  item(upper + 56, tldr-bottom - inset - (upper + 56), tldr)
+  let y = upper + tldr-header + inset
+  item(y, tldr-bottom - inset - y, tldr)
   let top = background + inset + 0.2
   item(top, 42, align(center, heading[Background]))
   item(top + 51, 50, stack(dir: ttb, spacing: 9*u,
